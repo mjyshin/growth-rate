@@ -33,9 +33,9 @@ function plot_forecast(waves; past=true, current=true, data=true, kwargs...)
     L = n_past + 1
     past = past == true ? (1:n_past) : past == false ? [] : sort(past)
     fig = plot()
-    [plot!(wave; c=i, mc=i, α=1/sqrt(length(past)+1), lab="Wave $i") for (i, wave) in zip(past, waves.past[past])]
+    [plot!(wave; data=0, c=i, mc=i, α=1/sqrt(length(past)+1), lab="Wave $i") for (i, wave) in zip(past, waves.past[past])]
     if current plot!(waves.current; data=0, c=L, mc=L, lab="Wave $L") end
-    if data plot!(fc.t, waves.data; data=0, c=L, lab=false) end
+    if data plot!(fc.t, waves.data; data=0, c=L, lab="Truth") end
     plot!(; kwargs...)
     fig
 end
